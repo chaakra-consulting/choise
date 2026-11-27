@@ -416,6 +416,14 @@
             </a>
           </li>
           <li>
+            <a class="treeview-item <?php if ($this->uri->segment(3) == "ujian_16pf") {
+                                      echo "active";
+                                    } ?>"
+              href="<?php echo base_url('Administrator/Data_ujian/ujian_16pf') ?>">
+              <i class="icon fa fa-circle-o"></i> 16PF
+            </a>
+          </li>
+          <li>
             <a class="treeview-item <?php if ($this->uri->segment(3) == "ujian_belbin") {
                                       echo "active";
                                     } ?>"

@@ -67,6 +67,11 @@ class Mdl_data_ujian extends CI_Model
 		$query = $this->db->query("SELECT * FROM tb_ujian_paps_ugm");
 		return $query->result_array();
 	}
+	public function ambildata_ujian_16pf()
+	{
+		$query = $this->db->query("SELECT * FROM tb_ujian_16pf");
+		return $query->result_array();
+	}
 
 	public function ambildata_ujian_cepat()
 	{
