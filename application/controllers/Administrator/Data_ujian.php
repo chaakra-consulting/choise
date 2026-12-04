@@ -1787,7 +1787,7 @@ class Data_ujian extends CI_Controller
 		redirect('Administrator/Data_ujian/ujian_paps_ugm');
 	}
 
-	// -------------------------CRUD PAPs UGM------------------------------------
+	// -------------------------CRUD 16PF------------------------------------
 	public function ujian_16pf()
 	{
 		$paket['array'] = $this->Mdl_data_ujian->ambildata_ujian_16pf();
@@ -1813,6 +1813,33 @@ class Data_ujian extends CI_Controller
 		$this->db->query("UPDATE tb_ujian_16pf SET nama_ujian='$namates',waktu_mulai='$datetime_mulai',waktu_akhir='$endujian',STATUS='$status' where id_ujian_16pf=1");
 		$this->session->set_flashdata('msg', 'Waktu Pelaksanaan Ujian 16PF Berhasil di Update.');
 		redirect('Administrator/Data_ujian/ujian_16pf');
+	}
+	// -------------------------CRUD Studi Kasus Moya------------------------------------
+	public function ujian_studi_kasus_moya()
+	{
+		$paket['array'] = $this->Mdl_data_ujian->ambildata_ujian_studi_kasus_moya();
+		$this->load->view('administrator/manage_ujian_studi_kasus_moya', $paket);
+	}
+
+	public function update_studi_kasus_moya()
+	{
+		$namates = $this->input->post('nama_ujian');
+		$datetime_mulai = $this->input->post('waktu_mulai');
+		$waktuujian = $this->input->post('waktu_ujian');
+		$pembuat = $this->input->post('id_admin');
+
+		if ($this->input->post('status') == "aktif") {
+			$status = "aktif";
+		} else {
+			$status = "tidak aktif";
+		}
+
+		$startujian = $datetime_mulai;
+		$endujian = tambahmenit($startujian, $waktuujian);
+
+		$this->db->query("UPDATE tb_ujian_studi_kasus_moya SET nama_ujian='$namates',waktu_mulai='$datetime_mulai',waktu_akhir='$endujian',STATUS='$status' where id_ujian_studi_kasus_moya=1");
+		$this->session->set_flashdata('msg', 'Waktu Pelaksanaan Ujian Studi Kasus Moya Berhasil di Update.');
+		redirect('Administrator/Data_ujian/ujian_studi_kasus_moya');
 	}
 
 

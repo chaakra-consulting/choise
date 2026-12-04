@@ -424,6 +424,14 @@
             </a>
           </li>
           <li>
+            <a class="treeview-item <?php if ($this->uri->segment(3) == "ujian_studi_kasus_moya") {
+                                      echo "active";
+                                    } ?>"
+              href="<?php echo base_url('Administrator/Data_ujian/ujian_studi_kasus_moya') ?>">
+              <i class="icon fa fa-circle-o"></i> Studi Kasus Moya
+            </a>
+          </li>
+          <li>
             <a class="treeview-item <?php if ($this->uri->segment(3) == "ujian_belbin") {
                                       echo "active";
                                     } ?>"
