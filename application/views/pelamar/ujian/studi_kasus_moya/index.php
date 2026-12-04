@@ -230,7 +230,7 @@ $jawaban_2 = isset($jawaban[2]) ? $jawaban[2] : '';
                     <ul style="margin-bottom: 0; padding-left: 20px; line-height: 1.6;">
                         <li>Baca studi kasus pada panel kiri dengan seksama.</li>
                         <li>Jawab <strong>kedua pertanyaan</strong> pada kolom jawaban di sebelah kanan.</li>
-                        <li>Jawaban tersimpan otomatis setiap 1 menit. Klik <strong>Kumpulkan Jawaban</strong> setelah selesai.</li>
+                        <li>Jawaban tersimpan otomatis setiap 1 menit. Klik <strong>Kirim Jawaban</strong> setelah selesai.</li>
                         <li>Saat waktu habis, jawaban yang sudah Anda tulis akan terekam secara otomatis.</li>
                     </ul>
                 </div>
@@ -335,7 +335,7 @@ $jawaban_2 = isset($jawaban[2]) ? $jawaban[2] : '';
 
                     <div style="text-align: right;">
                         <span id="save-status"></span>
-                        <button type="submit" class="btn-modern btn-modern-success" id="btn-submit">Kumpulkan Jawaban</button>
+                        <button type="submit" class="btn-modern btn-modern-success" id="btn-submit">Kirim Jawaban</button>
                     </div>
                 </form>
             </div>
@@ -427,7 +427,7 @@ $jawaban_2 = isset($jawaban[2]) ? $jawaban[2] : '';
                 })
                 .fail(function() {
                     alert(errMsg);
-                    $btn.prop('disabled', false).text('Kumpulkan Jawaban');
+                    $btn.prop('disabled', false).text('Kirim Jawaban');
                 });
         });
 
