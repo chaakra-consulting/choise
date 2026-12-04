@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class studi_kasus_moya extends CI_Controller
+class Studi_kasus_moya extends CI_Controller
 {
     public function __construct() //MEMPERSIAPKAN
     {
