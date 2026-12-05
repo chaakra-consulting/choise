@@ -55,8 +55,9 @@ header("Expires: 0");
 			<th class="tg-c3ow" colspan="19" style="background-color: Yellow;">Tes Wawasan Kebangsaan</th>
 			<th class="tg-c3ow" colspan="3" style="background-color: Yellow;">Kontak Psikologis</th>
 			<th class="tg-c3ow" rowspan="2" colspan="12" style="background-color: Yellow;">IST</th>
-			<th class="tg-c3ow" colspan="9" style="background-color: Yellow;">Belbin</th>
+			<th class="tg-c3ow"  colspan="9" style="background-color: Yellow;">Belbin</th>
 			<th class="tg-c3ow" rowspan="2" style="background-color: Yellow;">Tes Learning Agility</th>
+			<th class="tg-c3ow" colspan="8" rowspan="2" style="background-color: Yellow;">Studi Kasus Moya</th>
 			<th class="tg-c3ow" colspan="48" rowspan="2" style="background-color: Yellow;">Studi Kasus Mekanik</th>
 		</tr>
 		<tr>
@@ -986,6 +987,14 @@ header("Expires: 0");
 					<center>Nilai</center>
 				</b></td>
 
+			<!-- Studi Kasus Moya -->
+			<td class="tg-0pky" colspan="4" rowspan="2"><b>
+					<center>1.	Jika saudara sebagai Direktur PT Mesi rencana aksi apa yang akan dilakukan menghadapi permasalahan tersebut ? (Rencana Aksi harus terukur)</center>
+				</b></td>
+			<td class="tg-0pky" colspan="4" rowspan="2"><b>
+					<center>2.	Apa langkah-langkah antisipatif untuk memitgasi risiko agar masalah tersebut tidak terulang lagi di masa yang akan datang?</center>
+				</b></td>
+			
 			<!-- Studi Kasus Mekanik -->
 			<?php
 			$q = "SELECT * FROM tb_soal_studi_kasus_mekanik  ORDER BY id ASC";
@@ -997,6 +1006,8 @@ header("Expires: 0");
 				</b></td>';
 			}
 			?>
+
+			
 
 			<!-- <td class="tg-0pky" colspan="4" rowspan="2"><b>
 					<center>1</center>
@@ -9180,10 +9191,57 @@ header("Expires: 0");
 				<td rowspan="2"><b>
 						<center>-</center>
 					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
+				<td rowspan="2"><b>
+						<center>-</center>
+					</b></td>
 
 				<td rowspan="2">
 					<center><?= scoring_learning_agility($this->db, $keypel->id_pelamar) ?></center>
 				</td>
+
+				<!-- Studi Kasus Moya -->
+				 <!-- <td rowspan='2' colspan='4'><b><center>1</center></b></td>
+				 <td rowspan='2' colspan='4'><b><center>2</center></b></td> -->
+				 <?php
+				$q = "SELECT * FROM tb_data_jawaban_studi_kasus_moya WHERE id_lowongan = $lowongan AND id_pelamar=$keypel->id_pelamar AND id_ujian = 1 ORDER BY nomor_soal ASC";
+				$sk_moya = $this->db->query($q)->result_array();
+
+				if (count($sk_moya) == 0) {
+					for ($j = 0; $j < 12; $j++) {
+						echo "<td rowspan='2' colspan='4'><b><center>-</center></b></td>";
+					}
+				} else {
+
+					for ($i = 0; $i < count($sk_moya); $i++) {
+						$jawaban = $sk_moya[$i]['jawaban'];
+						echo "<td rowspan='2' colspan='4'><b>$jawaban</b></td>";
+					}
+				}
+				?>
 
 				<!-- Studi Kasus Mekanik -->
 				<?php
@@ -9203,6 +9261,8 @@ header("Expires: 0");
 				}
 
 				?>
+
+			
 
 			</tr>
 			<tr>
