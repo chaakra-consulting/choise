@@ -77,6 +77,7 @@ class Cepat_teliti extends CI_Controller
 			'opsi_b' => $soal ? $soal->opsi_b : '',
 			'opsi_c' => $soal ? $soal->opsi_c : '',
 			'opsi_d' => $soal ? $soal->opsi_d : '',
+			'opsi_e' => $soal ? $soal->opsi_e : '',
 			'jawaban' => $jawaban ? $jawaban->jawaban : null
 		]);
 	}
