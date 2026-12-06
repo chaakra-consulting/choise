@@ -7,14 +7,18 @@ defined('BASEPATH') or exit('No direct script access allowed');
  * Place at: application/controllers/Pelamar/Daftar_ujian/Msdt.php
  *
  * Each question has two statements:
- *   - Option A = tb_soal_msdt.pernyataan1  (scores aspek1)
- *   - Option B = tb_soal_msdt.pernyataan2  (scores aspek2)
+ *   - Option A = tb_soal_msdt.pernyataan1  (aspek1)
+ *   - Option B = tb_soal_msdt.pernyataan2  (aspek2)
  * The applicant can only answer "A" or "B".
+ *
+ * Answers go to the existing tb_data_jawaban_msdt:
+ *   id_jawaban_msdt, id_pelamar, id_lowongan, id_ujian, no_soal, jawaban
  */
 class Msdt extends CI_Controller
 {
 	const TBL_SOAL    = 'tb_soal_msdt';
 	const TBL_JAWABAN = 'tb_data_jawaban_msdt';
+	const PK_JAWABAN  = 'id_jawaban_msdt';
 
 	public function __construct()
 	{
@@ -78,7 +82,7 @@ class Msdt extends CI_Controller
 			->get_where(self::TBL_JAWABAN, [
 				'id_ujian' => $id_ujian,
 				'no_soal'  => $nomor_soal,
-			] + $this->_pelamar())
+			] + $this->_pelamar(), 1)
 			->row();
 
 		$this->_json([
@@ -91,9 +95,8 @@ class Msdt extends CI_Controller
 	}
 
 	/**
-	 * Save (insert or overwrite) the answer for one question.
-	 * Also stores which aspect the chosen statement belongs to, so scoring
-	 * later is just a GROUP BY on tb_data_jawaban_msdt.aspek.
+	 * Save the answer for one question: update the existing row if the
+	 * applicant already answered it, otherwise insert a new one.
 	 */
 	public function save_answer()
 	{
@@ -106,32 +109,50 @@ class Msdt extends CI_Controller
 			return;
 		}
 
-		$soal = $this->db->get_where(self::TBL_SOAL, ['no_soal' => $nomor_soal])->row();
+		$soal = $this->db->select('no_soal')->get_where(self::TBL_SOAL, ['no_soal' => $nomor_soal], 1)->row();
 
 		if (!$soal) {
 			$this->_json(['status' => false, 'message' => 'Soal tidak ditemukan.'], 404);
 			return;
 		}
 
-		$aspek = ($jawaban === 'A') ? $soal->aspek1 : $soal->aspek2;
-		$p     = $this->_pelamar();
+		$where = [
+			'id_ujian' => $id_ujian,
+			'no_soal'  => $nomor_soal,
+		] + $this->_pelamar();
 
-		// Needs the UNIQUE KEY from tb_data_jawaban_msdt.sql
-		$sql = 'INSERT INTO ' . self::TBL_JAWABAN . '
-				(id_ujian, id_pelamar, id_lowongan, no_soal, jawaban, aspek)
-				VALUES (?, ?, ?, ?, ?, ?)
-				ON DUPLICATE KEY UPDATE jawaban = VALUES(jawaban), aspek = VALUES(aspek)';
+		// Turn off CI's HTML error page so a DB failure comes back as JSON
+		$prev_debug = $this->db->db_debug;
+		$this->db->db_debug = FALSE;
 
-		$ok = $this->db->query($sql, [
-			$id_ujian,
-			$p['id_pelamar'],
-			$p['id_lowongan'],
-			$nomor_soal,
-			$jawaban,
-			$aspek,
-		]);
+		$q  = $this->db->select(self::PK_JAWABAN)->get_where(self::TBL_JAWABAN, $where, 1);
+		$ok = ($q !== FALSE);
 
-		$this->_json(['status' => (bool) $ok]);
+		if ($ok) {
+			if ($q->num_rows() > 0) {
+				$ok = $this->db->where(self::PK_JAWABAN, $q->row()->{self::PK_JAWABAN})
+					->update(self::TBL_JAWABAN, ['jawaban' => $jawaban]);
+			} else {
+				$ok = $this->db->insert(self::TBL_JAWABAN, $where + ['jawaban' => $jawaban]);
+			}
+		}
+
+		$this->db->db_debug = $prev_debug;
+
+		if (!$ok) {
+			$err = $this->db->error();
+			log_message('error', 'MSDT save_answer: ' . $err['code'] . ' ' . $err['message']);
+			$this->_json([
+				'status'  => false,
+				// Real DB message only outside production
+				'message' => (ENVIRONMENT !== 'production')
+					? 'DB error ' . $err['code'] . ': ' . $err['message']
+					: 'Gagal menyimpan jawaban.',
+			], 500);
+			return;
+		}
+
+		$this->_json(['status' => true]);
 	}
 
 	// ------------------------------------------------------------------
