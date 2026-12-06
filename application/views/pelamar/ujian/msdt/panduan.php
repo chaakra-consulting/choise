@@ -40,7 +40,7 @@ cek kembali setiap hasil jawaban anda untuk memastikan semua nomor telah anda se
 </div>  <!--/.main-->
 
 <div class="col-sm-12 button-lm-tittle justify-content-center text-center" style="margin-top: 20px; margin-bottom: 20px">
-  <a href="<?php echo base_url('Pelamar/Ujian/start_ujian_msdt/'.$idUjian) ?>" class="btn btn-primary mr-2 mb-2">Selanjutnya</a>
+  <a href="<?php echo base_url('Pelamar/Daftar_ujian/Msdt') ?>" class="btn btn-primary mr-2 mb-2">Selanjutnya</a>
 </div>
 <!-- 
 <script type="text/javascript">
