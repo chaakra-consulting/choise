@@ -418,7 +418,7 @@ var x = setInterval(function() {
 
 
 
-    window.location.href = '<?php echo base_url('Pelamar/Ujian/start_ujian_cepat/'.$idUjian); ?>';
+    window.location.href = '<?php echo base_url('Pelamar/Daftar_ujian/Cepat_teliti/'); ?>';
 
 
 
