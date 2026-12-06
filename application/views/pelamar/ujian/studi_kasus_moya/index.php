@@ -206,7 +206,7 @@ $jawaban_2 = isset($jawaban[2]) ? $jawaban[2] : '';
 <div class="col-sm-12 main">
     <div class="row" style="margin-bottom: 10px; z-index: 1; display: flex; align-items: center;">
         <div class="col-xs-6 col-lg-6">
-            <h3 class="exam-header-title">Tes PAPs UGM</h3>
+            <h3 class="exam-header-title">Tes Studi Kasus Moya</h3>
         </div>
         <div class="col-xs-6 col-lg-6 text-right" style="text-align: right; margin-top: 20px;">
             <div class="timer-badge">
