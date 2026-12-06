@@ -341,6 +341,13 @@
                                 <span class="choice-text" id="text-opsi-d"></span>
                             </label>
                         </div>
+                        <div class="custom-radio-card">
+                            <input type="radio" id="optionE" name="jawaban" value="E">
+                            <label for="optionE" class="card-content">
+                                <span class="choice-letter">E. </span>
+                                <span class="choice-text" id="text-opsi-d"></span>
+                            </label>
+                        </div>
                     </div>
 
                     <input type="hidden" name="id_ujian" id="id_ujian" value="<?php echo $id_ujian; ?>">
@@ -465,6 +472,7 @@
                     $('#text-opsi-b').html(res.opsi_b);
                     $('#text-opsi-c').html(res.opsi_c);
                     $('#text-opsi-d').html(res.opsi_d);
+                    $('#text-opsi-e').html(res.opsi_e);
 
                     // Check the radio button if it was already answered
                     if (res.jawaban) {
