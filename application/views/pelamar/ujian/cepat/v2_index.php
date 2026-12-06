@@ -345,7 +345,7 @@
                             <input type="radio" id="optionE" name="jawaban" value="E">
                             <label for="optionE" class="card-content">
                                 <span class="choice-letter">E. </span>
-                                <span class="choice-text" id="text-opsi-d"></span>
+                                <span class="choice-text" id="text-opsi-e"></span>
                             </label>
                         </div>
                     </div>
@@ -435,7 +435,7 @@
             let skeletonOpsi = `<div class="skeleton-box skel-choice"></div>`;
 
             $('#display-pertanyaan').html(skeletonSoal);
-            $('#text-opsi-a, #text-opsi-b, #text-opsi-c, #text-opsi-d').html(skeletonOpsi);
+            $('#text-opsi-a, #text-opsi-b, #text-opsi-c, #text-opsi-d,  #text-opsi-e').html(skeletonOpsi);
             // --- SKELETON LOADING ---
 
             // Reset radio buttons
