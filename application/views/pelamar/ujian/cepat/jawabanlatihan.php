@@ -230,7 +230,7 @@ var x = setInterval(function() {
 
     alert('Waktu latihan sudah berakhir, selamat mengerjakan');
 
-    window.location.href = '<?php echo base_url('Pelamar/Ujian/start_ujian_cepat/'.$idUjian); ?>';
+    window.location.href = '<?php echo base_url('Pelamar/Daftar_ujian/Cepat_teliti/'); ?>';
 
 
 
