@@ -23,7 +23,7 @@ foreach ($holland->result() as $key_uHolland) {
 	<div class="col-sm-12 main">
 		<div class="row" style="margin-bottom: -50px;">
 			<div class="col-lg-9">
-				<h3 class="page-header" style="margin-top: 15px">HOLLAND SELF-ASSESSMENT INTERESTED INVENTORY</h3>
+				<h3 class="page-header" style="margin-top: 15px">Tes Minat Kerja</h3>
 			</div>
 			<div class="col-lg-3">
 				<h4 style="margin-top: 35px" align="right">Waktu pengerjaan <span id="time"></span> detik</h4>
