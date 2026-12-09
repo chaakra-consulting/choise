@@ -90,7 +90,8 @@ $tambah($tabel('tb_ujian_cepat'), 'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/p
 $tambah($tabel('tb_ujian_tray'),  'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/panduan_tray',  'id_ujian_tray');
 
 // --- DISC, Essay, Hitung
-$tambah($disc,   'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/start_ujian_disc', 'id_ujian_disc');
+// $tambah($disc,   'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/start_ujian_disc', 'id_ujian_disc');
+$tambah($disc,   'waktu_mulai', 'waktu_akhir', 'Pelamar/Daftar_ujian/Disc');
 $tambah($essay,  'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/ujian_essay',      'id_ujian_essay');
 $tambah($hitung, 'waktu_mulai', 'waktu_akhir', 'Pelamar/Ujian/ujian_hitung',     'id_ujian_hitung');
 
