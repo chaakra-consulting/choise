@@ -56,7 +56,8 @@ $tabel = function ($nama_tabel) use ($db) {
 };
 
 // --- CFIT
-$tambah($array, 'waktu_dimulai', 'waktu_berakhir', 'Pelamar/Pelamar/cfit', 'id_ujian');
+// $tambah($array, 'waktu_dimulai', 'waktu_berakhir', 'Pelamar/Pelamar/cfit', 'id_ujian');
+$tambah($array, 'waktu_dimulai', 'waktu_berakhir', 'Pelamar/Daftar_ujian/Cfit');
 $tambah($tabel('tb_ujian_cfit_2a'), 'waktu_dimulai', 'waktu_berakhir', 'Pelamar/Pelamar/cfit_2a', 'id_ujian');
 
 // --- IST (ada mode "khusus" yang memakai jadwal dari tabel tb_ujian_ist)

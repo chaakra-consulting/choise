@@ -11,7 +11,7 @@
 		</div>
 	</div><!--/.row-->
 	<?php $idUjian = $this->session->userdata('ses_ujian'); 
-	$ujian = $this->db->query("SELECT * FROM tb_ujian WHERE id_ujian = $idUjian");
+	$ujian = $this->db->query("SELECT * FROM tb_ujian WHERE id_ujian = 1");
 	foreach ($ujian->result() as $key ) {
 		$end_lat4 = $key->end_lat_sub4;
 	} 

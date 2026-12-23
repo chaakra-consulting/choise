@@ -14,8 +14,18 @@ defined('BASEPATH') or exit('No direct script access allowed');
  * statement numbers (1-4); this controller looks up the codes and saves them in
  * tb_data_jawaban_disc (one row per applicant per question):
  *   id_jawaban_disc, id_pelamar, id_lowongan, id_ujian, no_soal,
- *   jawaban  = M code (e.g. sM)
- *   jawaban2 = L code (e.g. dL)
+ *   jawaban   = M code (e.g. sM)
+ *   jawaban2  = L code (e.g. dL)
+ *   pilihan_m = statement number picked as M (1-4)
+ *   pilihan_l = statement number picked as L (1-4)
+ *
+ * The statement numbers are needed because two statements in one question can
+ * share the same code, so the code alone cannot tell which one was picked.
+ *
+ * Run once before using this file:
+ *   ALTER TABLE tb_data_jawaban_disc
+ *     ADD pilihan_m TINYINT NULL,
+ *     ADD pilihan_l TINYINT NULL;
  */
 class Disc extends CI_Controller
 {
@@ -24,6 +34,8 @@ class Disc extends CI_Controller
 	const PK_JAWABAN     = 'id_jawaban_disc';
 	const COL_M          = 'jawaban';   // holds the M code
 	const COL_L          = 'jawaban2';  // holds the L code
+	const COL_PILIH_M    = 'pilihan_m'; // holds the M statement number
+	const COL_PILIH_L    = 'pilihan_l'; // holds the L statement number
 	const JML_PERNYATAAN = 4;
 
 	public function __construct()
@@ -35,6 +47,7 @@ class Disc extends CI_Controller
 		if ($this->session->userdata('masuk') == FALSE) {
 			if ($this->input->is_ajax_request()) {
 				$this->_json(['status' => false, 'message' => 'Sesi berakhir, silakan login kembali.'], 401);
+				$this->output->_display();
 				exit;
 			}
 			redirect('Login_pelamar', 'refresh');
@@ -71,7 +84,8 @@ class Disc extends CI_Controller
 	/**
 	 * One question (all four statements) + the applicant's saved M / L answer, if any.
 	 * `pernyataan` is an array of 4 strings, index 0 = statement 1.
-	 * jawaban_m / jawaban_l are statement numbers (1-4) rebuilt from the saved codes.
+	 * jawaban_m / jawaban_l are the saved statement numbers (1-4). Rows without
+	 * them (saved before the columns existed) are rebuilt from the codes.
 	 */
 	public function get_question()
 	{
@@ -91,7 +105,7 @@ class Disc extends CI_Controller
 			$pernyataan[] = isset($soal->$kolom) ? $soal->$kolom : '';
 		}
 
-		$tersimpan = $this->db->select(self::COL_M . ', ' . self::COL_L)
+		$tersimpan = $this->db->select([self::COL_M, self::COL_L, self::COL_PILIH_M, self::COL_PILIH_L])
 			->get_where(self::TBL_JAWABAN, [
 				'id_ujian' => $id_ujian,
 				'no_soal'  => $nomor_soal,
@@ -101,12 +115,13 @@ class Disc extends CI_Controller
 		$m = null;
 		$l = null;
 
-		if ($tersimpan) {
-			$kolom_m = self::COL_M;
-			$kolom_l = self::COL_L;
-
-			$kandidat_m = $this->_kandidat($soal, 'aspek_m', $tersimpan->$kolom_m);
-			$kandidat_l = $this->_kandidat($soal, 'aspek_l', $tersimpan->$kolom_l);
+		if ($tersimpan && $tersimpan->{self::COL_PILIH_M} && $tersimpan->{self::COL_PILIH_L}) {
+			$m = (int) $tersimpan->{self::COL_PILIH_M};
+			$l = (int) $tersimpan->{self::COL_PILIH_L};
+		} elseif ($tersimpan) {
+			// Old rows: only the codes were saved
+			$kandidat_m = $this->_kandidat($soal, 'aspek_m', $tersimpan->{self::COL_M});
+			$kandidat_l = $this->_kandidat($soal, 'aspek_l', $tersimpan->{self::COL_L});
 
 			// A code can appear on more than one statement in the same question, so
 			// take the first M / L pair that does not land on the same statement.
@@ -182,8 +197,10 @@ class Disc extends CI_Controller
 		] + $this->_pelamar();
 
 		$data = [
-			self::COL_M => $kode_m,
-			self::COL_L => $kode_l,
+			self::COL_M       => $kode_m,
+			self::COL_L       => $kode_l,
+			self::COL_PILIH_M => $pilih_m,
+			self::COL_PILIH_L => $pilih_l,
 		];
 
 		// Turn off CI's HTML error page so a DB failure comes back as JSON
