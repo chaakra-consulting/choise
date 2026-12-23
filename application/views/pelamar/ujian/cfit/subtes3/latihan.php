@@ -459,7 +459,7 @@ $latihan = array(
 				clearInterval(x);
 				timeEl.innerHTML = "00:00";
 				alert('Waktu latihan subtes 3 sudah berakhir, selamat mengerjakan subtes 3');
-				window.location.href = '<?php echo base_url('Pelamar/Daftar_ujian/Cfit/subtes3'); ?>';
+				window.location.href = '<?php echo base_url('Pelamar/Daftar_ujian/Cfit/subtes_3'); ?>';
 				return;
 			}
 
