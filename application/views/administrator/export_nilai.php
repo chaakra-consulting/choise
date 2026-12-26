@@ -1807,44 +1807,80 @@ header("Expires: 0");
 		foreach ($a as $keypel) {
 			$pelamar = $this->db->query("SELECT * FROM tb_data_diri WHERE id_pelamar=$keypel->id_pelamar")->result_array();
 
-			//PERHITUNGAN NILAI CFIT
-			$jawaban_sub1 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 1 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
-			$jawaban_sub2 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 2 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
-			$jawaban_sub3 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 3 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
-			$jawaban_sub4 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 4 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
+			// PERHITUNGAN NILAI CFIT
+			// Kunci jawaban diambil dari tb_soal_cift (kolom jawaban & jawaban2)
+			$jawaban_cfit = $this->db->query("
+				SELECT j.subtes, j.jawaban, j.jawaban2,
+					s.jawaban AS kunci, s.jawaban2 AS kunci2
+				FROM tb_data_jawaban_cfit j
+				JOIN tb_soal_cfit s
+				ON s.subtes = j.subtes
+				AND s.nomor_soal = j.nomor_soal
+				WHERE j.subtes IN (1, 2, 3, 4)
+				AND j.id_lowongan = ?
+				AND j.id_pelamar = ?
+			", array($lowongan, $keypel->id_pelamar));
 
-			$nilai_sub1 = 0;
-			$nilai_sub2 = 0;
-			$nilai_sub3 = 0;
-			$nilai_sub4 = 0;
+			$nilai = array(1 => 0, 2 => 0, 3 => 0, 4 => 0);
 
-			foreach ($jawaban_sub1->result() as $jawsub1) {
-				$nomor_soal = $jawsub1->nomor_soal;
-				if ($jawsub1->jawaban == $jawsub1->jawaban_kunci) {
-					$nilai_sub1 = $nilai_sub1 + 1;
+			foreach ($jawaban_cfit->result() as $row) {
+				if ($row->subtes == 2) {
+					// Subtes 2: kedua jawaban harus benar, urutan bebas
+					$jawab = array($row->jawaban, $row->jawaban2);
+					$kunci = array($row->kunci, $row->kunci2);
+					sort($jawab);
+					sort($kunci);
+					$benar = ($jawab == $kunci);
+				} else {
+					$benar = ($row->jawaban == $row->kunci);
+				}
+
+				if ($benar) {
+					$nilai[(int) $row->subtes]++;
 				}
 			}
 
-			foreach ($jawaban_sub2->result() as $jawsub2) {
-				$nomor_soal = $jawsub2->nomor_soal;
-				if ($jawsub2->jawaban == $jawsub2->jawaban_kunci && $jawsub2->jawaban2 == $jawsub2->jawaban_kunci2) {
-					$nilai_sub2 = $nilai_sub2 + 1;
-				}
-			}
+			$nilai_sub1 = $nilai[1];
+			$nilai_sub2 = $nilai[2];
+			$nilai_sub3 = $nilai[3];
+			$nilai_sub4 = $nilai[4];
+			// $jawaban_sub1 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 1 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
+			// $jawaban_sub2 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 2 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
+			// $jawaban_sub3 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 3 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
+			// $jawaban_sub4 = $this->db->query("SELECT * FROM tb_data_jawaban_cfit WHERE subtes = 4 AND id_lowongan = $lowongan AND id_pelamar = $keypel->id_pelamar");
 
-			foreach ($jawaban_sub3->result() as $jawsub3) {
-				$nomor_soal = $jawsub3->nomor_soal;
-				if ($jawsub3->jawaban == $jawsub3->jawaban_kunci) {
-					$nilai_sub3 = $nilai_sub3 + 1;
-				}
-			}
+			// $nilai_sub1 = 0;
+			// $nilai_sub2 = 0;
+			// $nilai_sub3 = 0;
+			// $nilai_sub4 = 0;
 
-			foreach ($jawaban_sub4->result() as $jawsub4) {
-				$nomor_soal = $jawsub4->nomor_soal;
-				if ($jawsub4->jawaban == $jawsub4->jawaban_kunci) {
-					$nilai_sub4 = $nilai_sub4 + 1;
-				}
-			}
+			// foreach ($jawaban_sub1->result() as $jawsub1) {
+			// 	$nomor_soal = $jawsub1->nomor_soal;
+			// 	if ($jawsub1->jawaban == $jawsub1->jawaban_kunci) {
+			// 		$nilai_sub1 = $nilai_sub1 + 1;
+			// 	}
+			// }
+
+			// foreach ($jawaban_sub2->result() as $jawsub2) {
+			// 	$nomor_soal = $jawsub2->nomor_soal;
+			// 	if ($jawsub2->jawaban == $jawsub2->jawaban_kunci && $jawsub2->jawaban2 == $jawsub2->jawaban_kunci2) {
+			// 		$nilai_sub2 = $nilai_sub2 + 1;
+			// 	}
+			// }
+
+			// foreach ($jawaban_sub3->result() as $jawsub3) {
+			// 	$nomor_soal = $jawsub3->nomor_soal;
+			// 	if ($jawsub3->jawaban == $jawsub3->jawaban_kunci) {
+			// 		$nilai_sub3 = $nilai_sub3 + 1;
+			// 	}
+			// }
+
+			// foreach ($jawaban_sub4->result() as $jawsub4) {
+			// 	$nomor_soal = $jawsub4->nomor_soal;
+			// 	if ($jawsub4->jawaban == $jawsub4->jawaban_kunci) {
+			// 		$nilai_sub4 = $nilai_sub4 + 1;
+			// 	}
+			// }
 
 			$total_nilai_sub = $nilai_sub1 + $nilai_sub2 + $nilai_sub3 + $nilai_sub4;
 
